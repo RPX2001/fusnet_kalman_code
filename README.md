@@ -1,3 +1,121 @@
+# Dynamic Relative Transfer Matrix (ReTM) Estimation Using FuSNet and Kalman Filtering
+
+## Overview
+
+This repository contains the implementation of a **dynamic Relative Transfer Matrix (ReTM) estimation framework** for reverberant acoustic environments with moving sound sources. The project extends the deep-learning-based **FuSNet (Convolutional Filter and Summation Network)** ReTM estimator by incorporating a **Kalman Filter** to recursively adapt ReTM coefficients as acoustic transfer paths vary over time.
+
+The Relative Transfer Matrix (ReTM) is a source-independent acoustic representation that describes the relationship between two groups of microphones in multi-source environments. While existing ReTM estimation approaches assume stationary acoustic conditions, practical applications such as robot audition, speech enhancement, teleconferencing systems, and smart acoustic spaces often involve moving sound sources that continuously alter the room impulse responses and acoustic transfer paths.
+
+To address this challenge, a two-stage framework is proposed:
+
+1. **Static ReTM Estimation using FuSNet**
+   - A pretrained FuSNet model estimates the initial ReTM from multichannel microphone recordings.
+   - The learned convolution filters represent the acoustic relationship between Group A and Group B microphone arrays.
+
+2. **Dynamic ReTM Tracking using Kalman Filtering**
+   - The FuSNet-estimated ReTM is used to initialize a Kalman Filter.
+   - The ReTM is modeled as a hidden state and recursively updated using incoming microphone observations.
+   - This enables continuous adaptation to source movement without retraining the neural network.
+
+The framework has been evaluated using simulated reverberant environments generated with the Habets Room Impulse Response Generator and microphone configurations derived from the BRUDEX dataset. Experiments include moving speech, music, and environmental noise sources under different source trajectories and motion speeds.
+
+---
+
+## Key Features
+
+- Deep-learning-based ReTM estimation using FuSNet.
+- Recursive Kalman Filter for dynamic ReTM tracking.
+- Support for moving-source acoustic environments.
+- Multi-microphone processing with configurable microphone groups.
+- Evaluation using SDR, MSE, and Covariance Similarity (CovSim).
+- Support for both 13-microphone and 16-microphone configurations.
+- GPU acceleration through PyTorch CUDA support.
+
+---
+
+## System Overview
+
+The processing pipeline consists of the following stages:
+
+```text
+Multichannel Microphone Signals
+                │
+                ▼
+         FuSNet Inference
+                │
+                ▼
+      Initial ReTM Estimate
+                │
+                ▼
+      Kalman Filter Initialization
+                │
+                ▼
+       Recursive ReTM Tracking
+                │
+                ▼
+    Reconstructed Group A Signals
+                │
+                ▼
+      SDR / MSE / CovSim Evaluation
+```
+
+---
+
+## Repository Entry Points
+
+The current entry points are:
+
+```text
+run_mic13.py    13-mic setup: Group A = 5 target mics, Group B = 8 input mics
+run_mic16.py    16-mic setup: Group A = 7 target mics, Group B = 9 input mics
+```
+
+The Kalman implementation is located in:
+
+```text
+retm_kalman/kalman_filter.py
+```
+
+The primary Kalman tracking class is:
+
+```python
+ReTMKalmanFilterFromFuSNet
+```
+
+---
+
+## Repository Layout
+
+```text
+.
+├── run_mic13.py
+├── run_mic16.py
+├── plot.py
+├── calc_covsim.py
+└── retm_kalman/
+    ├── kalman_filter.py
+    ├── fusnet_inference_13.py
+    ├── fusnet_inference_16.py
+    ├── fusnet_model_13.py
+    ├── fusnet_model_16.py
+    └── io_utils.py
+```
+
+### File Descriptions
+
+| File | Description |
+|--------|-------------|
+| `run_mic13.py` | Main execution script for the 13-microphone configuration |
+| `run_mic16.py` | Main execution script for the 16-microphone configuration |
+| `plot.py` | Generates waveform and performance plots |
+| `calc_covsim.py` | Computes covariance similarity metrics |
+| `kalman_filter.py` | Kalman-based ReTM tracking implementation |
+| `fusnet_inference_*.py` | FuSNet inference utilities |
+| `fusnet_model_*.py` | FuSNet model definitions |
+| `io_utils.py` | Audio loading and preprocessing functions |
+
+---
+
 # FuSNet + Kalman Filter
 
 This repository runs FuSNet baseline inference and then adapts the FuSNet ReTM filters with a Kalman filter, sample by sample, for moving-source microphone recordings.
