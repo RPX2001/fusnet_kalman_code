@@ -6,6 +6,8 @@ This repository contains the implementation of a **dynamic Relative Transfer Mat
 
 The Relative Transfer Matrix (ReTM) is a source-independent acoustic representation that describes the relationship between two groups of microphones in multi-source environments. While existing ReTM estimation approaches assume stationary acoustic conditions, practical applications such as robot audition, speech enhancement, teleconferencing systems, and smart acoustic spaces often involve moving sound sources that continuously alter the room impulse responses and acoustic transfer paths.
 
+**Research Paper** - [Dynamic Relative Transfer Matrix (ReTM) Estimation Using FuSNet and Kalman Filtering](https://github.com/RPX2001/fusnet_kalman_code/blob/main/research_paper.pdf)
+
 To address this challenge, a two-stage framework is proposed:
 
 1. **Static ReTM Estimation using FuSNet**
@@ -20,6 +22,8 @@ To address this challenge, a two-stage framework is proposed:
 The framework has been evaluated using simulated reverberant environments generated with the Habets Room Impulse Response Generator and microphone configurations derived from the BRUDEX dataset. Experiments include moving speech, music, and environmental noise sources under different source trajectories and motion speeds.
 
 ---
+<img width="656" height="269" alt="image" src="https://github.com/user-attachments/assets/e49d391c-222b-491f-a450-6471ebc62c67" />
+
 
 ## Key Features
 
